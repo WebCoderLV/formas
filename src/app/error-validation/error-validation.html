@@ -1,0 +1,5 @@
+@if (err().touched() && err().invalid()) {
+  @for (e of err().errors(); track e) {
+    {{ e.message }}
+  }
+}

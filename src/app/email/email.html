@@ -1,0 +1,38 @@
+<app-clock></app-clock>
+<div class="container">
+  <form (ngSubmit)="submitMessige()">
+    <div>
+      <h1>Contact form</h1>
+      <label>
+        Email
+        <input
+          type="email"
+          [formField]="emailForm.sender"
+          placeholder="Enter your email"
+          (blur)="trimSender()"
+        />
+        <app-error-validation [err]="emailForm.sender()" />
+      </label>
+      <label>
+        Subject
+        <input
+          type="text"
+          [formField]="emailForm.subject"
+          placeholder="Enter the subject"
+          (blur)="trimSubject()"
+        />
+        <app-error-validation [err]="emailForm.subject()" />
+      </label>
+      <label>
+        Message
+        <textarea
+          [formField]="emailForm.message"
+          placeholder="Enter your message"
+          (blur)="trimMessage()"
+        ></textarea>
+        <app-error-validation [err]="emailForm.message()" />
+      </label>
+    </div>
+    <button type="submit" [disabled]="emailForm().invalid()">Send</button>
+  </form>
+</div>
